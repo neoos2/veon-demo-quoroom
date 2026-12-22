@@ -1,0 +1,348 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import FutureLink from "../components/FutureLink.astro";
+import logoRaw from "../../public/img/logo.svg?raw";
+import { projects, heroRow, statusText, districtText, kindText } from "../data/projects";
+import "../styles/home.css";
+
+const B = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
+const logo = logoRaw.replace(/fill="white"/g, 'fill="currentColor"').replace("<svg ", '<svg aria-hidden="true" focusable="false" ');
+const soon = "Розділ у розробці";
+
+const sales = { href: "tel:+380685005533", text: "+38 (068) 500-55-33" };
+const phonesExtra = [
+  { href: "tel:+380680005577", text: "+38 (068) 000-55-77" },
+  { href: "tel:+380680005566", text: "+38 (068) 000-55-66" },
+];
+const supply = { href: "tel:+380676790006", text: "+38 (067) 679-00-06" };
+const tg = "https://t.me/quoroom_group";
+const route = "https://www.google.com/maps/search/?api=1&query=Львів+вул.+Щирецька+36";
+const nav = [
+  { href: "#pidbir", text: "Підбір" },
+  { href: "#seriya", text: "Проєкти" },
+  { href: "#umovy", text: "Умови покупки" },
+  { href: "#hid", text: "Хід будівництва" },
+  { href: "#kontakty", text: "Контакти" },
+];
+const byId = Object.fromEntries(projects.map((p) => [p.id, p]));
+const row = heroRow.map((id) => byId[id]);
+const building = projects.filter((p) => p.status === "build");
+const alt = (p: (typeof projects)[number]) => `${p.title}, ${p.addr} — візуалізація`;
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  name: "Будівельна компанія КВОРУМ (QUOROOM)",
+  alternateName: "Quoroom",
+  telephone: "+380685005533",
+  email: "marketing@quoroom.group",
+  address: { "@type": "PostalAddress", streetAddress: "вул. Щирецька, 36", addressLocality: "Львів", addressCountry: "UA" },
+  openingHours: "Mo-Fr 09:00-19:00",
+  areaServed: "Львів",
+  sameAs: ["https://www.instagram.com/quoroom_group/", "https://www.facebook.com/b.k.quoroom/", tg],
+};
+---
+<Base lang="uk" title="Новобудови у Львові від забудовника КВОРУМ: квартири й офіси" description="Квартири, апартаменти й комерційні приміщення КВОРУМ у Львові: проєкти, що будуються та здані, єОселя, розтермінування. Офіс продажу: вул. Щирецька, 36.">
+  <Fragment slot="head">
+    <link rel="icon" href={B + "img/logo.svg"} type="image/svg+xml" />
+    <link rel="preload" as="image" href={B + "img/plus-slice.webp"} fetchpriority="high" />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </Fragment>
+
+  <header class="hdr" slot="header" data-hdr>
+    <div class="container hdr__in">
+      <a class="hdr__logo" href="#top" aria-label="КВОРУМ — на початок сторінки"><Fragment set:html={logo} /><span class="hdr__word" aria-hidden="true">КВОРУМ</span></a>
+      <nav class="hdr__nav" aria-label="Розділи сторінки">
+        <ul>{nav.map((n) => <li><a href={n.href}>{n.text}</a></li>)}</ul>
+      </nav>
+      <div class="hdr__act">
+        <a class="hdr__tel" href={sales.href} data-rec="R-011,GA-R004">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.4 4.2-2 1.4a12 12 0 0 0 5.9 5.9l1.4-2 4.2 1.4v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          <span class="hdr__tel-t"><span class="visually-hidden">Відділ продажу: </span>{sales.text}</span>
+        </a>
+        <a class="hdr__tg" href={tg} rel="noopener" target="_blank">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4 2-15ZM9 13l9-6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          <span>Telegram</span>
+        </a>
+        <details class="menu">
+          <summary>Меню</summary>
+          <div class="menu__panel">
+            <ul>{nav.map((n) => <li><a href={n.href}>{n.text}</a></li>)}</ul>
+            <p class="menu__c"><a href={sales.href}>{sales.text}</a><span aria-hidden="true">·</span><a href={tg} rel="noopener" target="_blank">Telegram</a></p>
+            <p class="menu__c"><a href="mailto:marketing@quoroom.group">marketing@quoroom.group</a></p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <Section id="hero" rec="R-002,R-009,SE-R003,SE-R005,SE-R006,SE-R007,W-R002" class="hero">
+    <div class="container hero__grid">
+      <div class="hero__text">
+        <h1>Серія Q: квартири, апартаменти й офіси від забудовника КВОРУМ у Львові</h1>
+        <p class="hero__lead">Проєктуємо, будуємо і продаємо житлові, офісні та багатофункціональні комплекси у Львові.</p>
+        <div class="hero__cta">
+          <a class="btn" href="#pidbir">Підібрати квартиру</a>
+          <a class="hero__tel" href={sales.href}><span class="hero__tel-l">Відділ продажу, Пн–Пт 9:00–19:00</span>{sales.text}</a>
+        </div>
+      </div>
+      <ul class="row" aria-label="Проєкти серії Q">
+        {row.map((p, i) => (
+          <li class:list={["row__i", { "row__i--wide": i === 0 }]} style={`--i:${i}`}>
+            <a href={`#${p.id}`} class="row__a">
+              <figure>
+                <img src={B + `img/${p.img}-slice.webp`} width="300" height="800" alt={alt(p)} loading={i < 3 ? "eager" : "lazy"} fetchpriority={i === 0 ? "high" : undefined} decoding="async" />
+                <figcaption><span class="row__q">{p.named ? p.mark : p.mark}</span><span class:list={["st", `st--${p.status}`]}>{statusText[p.status]}</span></figcaption>
+              </figure>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </Section>
+
+  <Section id="pidbir" rec="R-003" class="sec">
+    <div class="container">
+      <h2 class="h2" data-reveal><span>Підбір квартири</span></h2>
+      <p class="sec__lead">Оберіть тип приміщення й район — покажемо проєкти КВОРУМ, де вони є. Актуальна наявність і ціни — у відділі продажу.</p>
+      <div class="pick" data-pick>
+        <div class="pick__ctl">
+          <fieldset class="seg">
+            <legend>Тип</legend>
+            <div class="seg__b">
+              <button type="button" aria-pressed="true" data-f="kind" data-v="all">Усі</button>
+              {Object.entries(kindText).map(([k, t]) => <button type="button" aria-pressed="false" data-f="kind" data-v={k}>{t}</button>)}
+            </div>
+          </fieldset>
+          <fieldset class="seg">
+            <legend>Район</legend>
+            <div class="seg__b">
+              <button type="button" aria-pressed="true" data-f="dist" data-v="all">Усі</button>
+              {Object.entries(districtText).map(([k, t]) => <button type="button" aria-pressed="false" data-f="dist" data-v={k}>{t.replace(" р-н", "")}</button>)}
+            </div>
+          </fieldset>
+          <div class="seg seg--off">
+            <p class="seg__l">Кімнати, площа, ціна</p>
+            <FutureLink note={soon} class="seg__soon">Підбір за кімнатами й площею</FutureLink>
+          </div>
+          <p class="pick__note">Наявність квартир і ціни змінюються щодня — менеджер назве актуальні варіанти.
+            <a href={sales.href}>{sales.text}</a> <span aria-hidden="true">·</span> <a href={tg} rel="noopener" target="_blank">Написати в Telegram</a>
+          </p>
+        </div>
+        <div class="pick__res">
+          <p class="pick__count" aria-live="polite" data-count>Проєктів: {projects.filter((p) => p.forSale).length}</p>
+          <ul class="pick__list">
+            {projects.filter((p) => p.forSale).map((p) => (
+              <li class="pr" data-kinds={p.kinds.join(" ")} data-dist={p.district}>
+                <img src={B + `img/${p.img}-480.webp`} width="480" height="360" alt="" loading="lazy" decoding="async" />
+                <div class="pr__t">
+                  <p class="pr__n">{p.title}</p>
+                  <p class="pr__m">{p.addr}, {districtText[p.district]}</p>
+                  <p class="pr__s"><span class:list={["st", `st--${p.status}`]}>{statusText[p.status]}</span></p>
+                  <p class="pr__k">{p.kinds.map((k) => kindText[k]).join(", ")}</p>
+                </div>
+                <div class="pr__a">
+                  <FutureLink note={soon} class="lnk">Планування</FutureLink>
+                  <a class="btn btn--s" href={sales.href}>Запитати наявність</a>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <button type="button" class="pick__more" data-more hidden>Показати ще</button>
+          <p class="pick__empty" data-empty hidden>У такому поєднанні проєктів зараз немає. Менеджер підкаже схожі варіанти: <a href={sales.href}>{sales.text}</a>.</p>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="seriya" rec="R-005" class="sec sec--reg">
+    <div class="container">
+      <div class="reg__head">
+        <h2 class="h2" data-reveal><span>Серія Q: усі проєкти КВОРУМ</span></h2>
+        <div class="seg__b seg__b--reg" role="group" aria-label="Статус проєкту" data-reg-filter>
+          <button type="button" aria-pressed="true" data-v="all">Усі</button>
+          <button type="button" aria-pressed="false" data-v="build">Будується</button>
+          <button type="button" aria-pressed="false" data-v="done">Здано</button>
+          <button type="button" aria-pressed="false" data-v="plan">У проєкті</button>
+        </div>
+      </div>
+      <ol class="reg">
+        {projects.map((p, i) => (
+          <li class="rec" id={p.id} data-status={p.status}>
+            <div class:list={["rec__mark", { "rec__mark--named": p.named }]} data-v={p.mark} aria-hidden="true"></div>
+            <div class="rec__body">
+              <span class:list={["st", `st--${p.status}`]}>{statusText[p.status]}</span>
+              <h3>{p.title}</h3>
+              <p class="rec__addr">{p.addr}, {districtText[p.district]}</p>
+              <p class="rec__fact">{p.fact}</p>
+              <FutureLink note={soon} class="lnk">Сторінка проєкту</FutureLink>
+            </div>
+            <figure class="rec__img">
+              <img src={B + `img/${p.img}-480.webp`} srcset={`${B}img/${p.img}-480.webp 480w, ${B}img/${p.img}-${p.big}.webp ${p.big}w`} sizes="(min-width: 900px) 40vw, 100vw" width="480" height="360" alt={alt(p)} loading="lazy" decoding="async" />
+            </figure>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </Section>
+
+  <Section id="umovy" rec="B-R004,GA-R003" class="sec">
+    <div class="container">
+      <div class="terms">
+        <h2 class="h2" data-reveal><span>Умови покупки: єОселя і розтермінування</span></h2>
+        <div class="terms__cols">
+          <article class="terms__c">
+            <h3>Програма «єОселя»</h3>
+            <p>Компанія пропонувала за програмою чотирикімнатні квартири в зданому Q-4 «Quoroom Avenue». Умови кредитування визначають держава та банки-партнери:</p>
+            <dl class="terms__dl">
+              <div><dt>Ставка</dt><dd>3% на перші 10 років, далі 6% — для військових, медиків, педагогів і науковців; 7%, далі 10% — для інших категорій</dd></div>
+              <div><dt>Перший внесок</dt><dd>від 20% вартості житла; для 18–25 років — від 10%</dd></div>
+              <div><dt>Строк</dt><dd>до 20 років</dd></div>
+            </dl>
+          </article>
+          <article class="terms__c">
+            <h3>Розтермінування</h3>
+            <p>Квартири й приміщення в комплексах КВОРУМ можна придбати з розтермінуванням та на індивідуальних умовах.</p>
+            <p>Внесок, строк і графік платежів залежать від проєкту — менеджер відділу продажу розрахує їх для обраної квартири.</p>
+            <div class="terms__cta">
+              <a class="btn" href={sales.href}>Розрахувати з менеджером</a>
+              <a class="lnk lnk--a" href={tg} rel="noopener" target="_blank">Запитати в Telegram</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="hid" rec="R-007,MA-R004" class="sec sec--dark">
+    <div class="container hid">
+      <div class="hid__t">
+        <h2 class="h2" data-reveal><span>Хід будівництва</span></h2>
+        <p>У будівництві — шість об'єктів серії. Фото й новини з будівельних майданчиків компанія публікує в Telegram-каналі.</p>
+        <a class="btn btn--inv" href={tg} rel="noopener" target="_blank">Фото будівництва в Telegram</a>
+        <FutureLink note={soon} class="lnk lnk--inv">Хід будівництва по кожному будинку</FutureLink>
+      </div>
+      <ul class="hid__l">
+        {building.map((p) => (
+          <li><a href={`#${p.id}`}><span class="hid__n">{p.title}</span><span class="hid__a">{p.addr}</span></a></li>
+        ))}
+      </ul>
+    </div>
+  </Section>
+
+  <Section id="kompaniya" class="sec">
+    <div class="container co">
+      <div class="co__t">
+        <h2 class="h2" data-reveal><span>Про компанію</span></h2>
+        <p>Будівельна компанія КВОРУМ (QUOROOM) з багаторічним досвідом роботи на ринку Львова: сама проєктує, будує і продає житлові, офісні та багатофункціональні комплекси. Кожен об'єкт отримує номер серії Q.</p>
+        <FutureLink note={soon} class="lnk">Детальніше про компанію</FutureLink>
+      </div>
+      <ol class="tl">
+        <li><span class="tl__y">2015</span><span>Q-1 «Quoroom Aero» на вул. Скнилівській, 77а — перший об'єкт компанії введено в експлуатацію.</span></li>
+        <li><span class="tl__y">2017</span><span>Завершене будівництво Q-2 «Quoroom Olimpik».</span></li>
+        <li><span class="tl__y">2021</span><span>Лауреат премії «Український будівельний олімп-2021» у номінації «Висока якість та надійність будівництва, інноваційні технології та доступні ціни».</span></li>
+        <li><span class="tl__y">2023</span><span>Введено в експлуатацію I і II черги Q-4 «Quoroom Avenue».</span></li>
+      </ol>
+      <div class="nums">
+        <p class="nums__row"><span><b>982</b> щасливих власники</span><span><b>485</b> підписаних угод</span><span><b>150+ тис. м²</b> спроєктованих об'єктів</span><span><b>9</b> об'єктів введено в експлуатацію</span></p>
+        <p class="nums__src">За даними компанії.</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="kontakty" class="sec sec--dark sec--end">
+    <div class="container ct">
+      <div class="ct__t">
+        <h2 class="h2" data-reveal><span>Офіс продажу</span></h2>
+        <p class="ct__addr">м. Львів, вул. Щирецька, 36<br /><span>автосалон «Рік Авто»</span></p>
+        <p>Пн–Пт 9:00–19:00</p>
+        <a class="btn btn--inv" href={route} rel="noopener" target="_blank">Прокласти маршрут</a>
+      </div>
+      <div class="ct__c">
+        <p class="ct__l">Відділ продажу</p>
+        <p class="ct__big"><a href={sales.href}>{sales.text}</a></p>
+        <p class="ct__l">Додаткові номери</p>
+        <p class="ct__p">{phonesExtra.map((ph, i) => <Fragment>{i > 0 && <span class="sep" aria-hidden="true"> · </span>}<a href={ph.href}>{ph.text}</a></Fragment>)}</p>
+        <p class="ct__l">Telegram і пошта</p>
+        <p class="ct__p"><a href={tg} rel="noopener" target="_blank">t.me/quoroom_group</a></p>
+        <p class="ct__p"><a href="mailto:marketing@quoroom.group">marketing@quoroom.group</a><span class="sep" aria-hidden="true"> · </span><a href="mailto:info@quoroom.group">info@quoroom.group</a></p>
+        <p class="ct__l">Відділ постачання</p>
+        <p class="ct__p"><a href={supply.href}>{supply.text}</a></p>
+      </div>
+    </div>
+  </Section>
+
+  <footer class="ftr" slot="footer">
+    <div class="container ftr__in">
+      <span class="ftr__logo"><Fragment set:html={logo} /></span>
+      <ul class="ftr__soc">
+        <li><a href="https://www.instagram.com/quoroom_group/" rel="noopener" target="_blank">Instagram</a></li>
+        <li><a href="https://www.facebook.com/b.k.quoroom/" rel="noopener" target="_blank">Facebook</a></li>
+        <li><a href={tg} rel="noopener" target="_blank">Telegram</a></li>
+      </ul>
+      <ul class="ftr__leg">
+        <li><FutureLink note={soon}>Каталог квартир</FutureLink></li>
+        <li><FutureLink note={soon}>Новини</FutureLink></li>
+        <li><FutureLink note={soon}>Політика конфіденційності</FutureLink></li>
+      </ul>
+      <p class="ftr__c">© QUOROOM · Будівельна компанія КВОРУМ</p>
+    </div>
+  </footer>
+</Base>
+
+<script>
+  // Підбір: filters real project facts (type of premises, district). No apartments, prices or availability are simulated.
+  const pick = document.querySelector<HTMLElement>("[data-pick]");
+  if (pick) {
+    const state: Record<string, string> = { kind: "all", dist: "all" };
+    const rows = Array.from(pick.querySelectorAll<HTMLElement>(".pr"));
+    const count = pick.querySelector<HTMLElement>("[data-count]");
+    const empty = pick.querySelector<HTMLElement>("[data-empty]");
+    const more = pick.querySelector<HTMLButtonElement>("[data-more]");
+    const LIMIT = 4;
+    let expanded = false;
+    const apply = () => {
+      let n = 0;
+      for (const r of rows) {
+        const ok = (state.kind === "all" || (r.dataset.kinds ?? "").split(" ").includes(state.kind)) && (state.dist === "all" || r.dataset.dist === state.dist);
+        if (ok) n++;
+        const show = ok && (expanded || n <= LIMIT);
+        r.hidden = !show;
+        if (show) { r.classList.remove("pr--in"); void r.offsetWidth; r.classList.add("pr--in"); }
+      }
+      if (more) { more.hidden = expanded || n <= LIMIT; more.textContent = `Показати ще (${n - LIMIT})`; }
+      if (count) count.textContent = `Проєктів: ${n}`;
+      if (empty) empty.hidden = n > 0;
+    };
+    more?.addEventListener("click", () => { expanded = true; apply(); });
+    apply();
+    pick.querySelectorAll<HTMLButtonElement>("button[data-f]").forEach((b) => {
+      b.addEventListener("click", () => {
+        const f = b.dataset.f ?? "";
+        state[f] = b.dataset.v ?? "all";
+        expanded = false;
+        pick.querySelectorAll<HTMLButtonElement>(`button[data-f="${f}"]`).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+        apply();
+      });
+    });
+  }
+  // Серія Q: status switch.
+  const rf = document.querySelector<HTMLElement>("[data-reg-filter]");
+  if (rf) {
+    const recs = Array.from(document.querySelectorAll<HTMLElement>(".rec"));
+    rf.querySelectorAll<HTMLButtonElement>("button").forEach((b) => {
+      b.addEventListener("click", () => {
+        const v = b.dataset.v ?? "all";
+        rf.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+        recs.forEach((r) => { r.hidden = v !== "all" && r.dataset.status !== v; });
+      });
+    });
+  }
+  // Header: thin border after scroll.
+  const hdr = document.querySelector<HTMLElement>("[data-hdr]");
+  const onScroll = () => hdr?.classList.toggle("hdr--s", window.scrollY > 8);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  // Close mobile menu after choosing an anchor.
+  document.querySelectorAll<HTMLAnchorElement>(".menu a").forEach((a) => a.addEventListener("click", () => a.closest("details")?.removeAttribute("open")));
+</script>

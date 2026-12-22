@@ -1,0 +1,29 @@
+/* Hallmark · shape: series register · genre: editorial · theme: custom · job: buy · idea: "Кворум — це збори: будинки компанії стоять поруч під номерами Q, сайт — реєстр серії" · vibe: "plaster, teal numbers, real facades, calm order"
+ * paper: #EEF0EC · accent: #083A46 · display: Piazzolla · body: Arsenal · hero: H1 top-left over a row of seven tall facade slices, each with its Q number and status · nav: logo left, five anchors, phone + Telegram right · footer: short teal band with Q mark and contacts · imagery: client photos · signature: giant Q numbers in the series register
+ * axes: light/roman-serif/cool · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery resolution (client renders 640 px), used as narrow slices and 4:3 frames at native size */
+/* Client tokens from design/concept.md (veon-concept: colors, fonts). */
+:root {
+  --color-bg: #EEF0EC;
+  --color-surface: #FFFFFF;
+  --color-text: #0F1F1E;
+  --color-muted: #4B5A58;
+  --color-accent: #083A46;
+  --color-on-accent: #FFFFFF;
+  --color-signal: #A8423A;
+  --color-warm: #FEEAD3;
+  --color-on-dark: #9FC9CB;
+  --color-done-bg: #DCE6E1;
+  --color-line: #8E9A97;
+  --font-display: "Piazzolla", Georgia, serif;
+  --font-body: "Arsenal", system-ui, sans-serif;
+  --radius: 2px;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 500ms;
+  --space: clamp(1.25rem, 0.4rem + 3.2vw, 4rem);
+  --container: 1320px;
+  --gutter: 24px;
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 40px; --s5: 64px; --s6: 104px; --s7: 168px;
+  --section: clamp(64px, 4rem + 4vw, 136px);
+  --header-h: 72px;
+}
